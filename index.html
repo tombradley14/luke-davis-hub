@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built for Luke Davis | Bull Market Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif !important;background:#0a0a0a !important;color:#ffffff !important;overflow-x:hidden !important}
+.hero{position:relative !important;padding:120px 20px 90px !important;text-align:center !important;overflow:hidden !important}
+.grid-bg{position:absolute !important;inset:0 !important;background-image:linear-gradient(rgba(56,189,248,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,0.04) 1px,transparent 1px) !important;background-size:60px 60px !important;pointer-events:none !important}
+.hero-glow{position:absolute !important;top:0 !important;left:50% !important;transform:translateX(-50%) !important;width:700px !important;height:400px !important;background:radial-gradient(ellipse at center top,rgba(56,189,248,0.1) 0%,transparent 70%) !important;pointer-events:none !important}
+.hero-eyebrow{font-size:13px !important;color:#9CA3AF !important;letter-spacing:2px !important;text-transform:uppercase !important;font-weight:500 !important;margin-bottom:20px !important;position:relative !important;z-index:1 !important}
+.hero-name{font-size:clamp(56px,8vw,88px) !important;font-style:italic !important;font-weight:900 !important;color:#38BDF8 !important;text-shadow:0 0 60px rgba(56,189,248,0.4),0 0 120px rgba(56,189,248,0.15) !important;line-height:1.05 !important;margin-bottom:20px !important;position:relative !important;z-index:1 !important}
+.hero-sub{font-size:20px !important;color:#D1D5DB !important;font-weight:500 !important;margin-bottom:20px !important;position:relative !important;z-index:1 !important}
+.hero-intro{font-size:16px !important;color:#6B7280 !important;max-width:560px !important;margin:0 auto !important;line-height:1.7 !important;position:relative !important;z-index:1 !important}
+.stats-bar{background:#111111 !important;border-top:1px solid #38BDF815 !important;border-bottom:1px solid #38BDF815 !important;padding:36px 20px !important}
+.stats-grid{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:20px !important;max-width:760px !important;margin:0 auto !important;text-align:center !important}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr) !important}}
+.stat-num{font-size:38px !important;font-weight:800 !important;color:#38BDF8 !important;line-height:1 !important;margin-bottom:6px !important}
+.stat-label{font-size:13px !important;color:#6B7280 !important;font-weight:500 !important}
+.deliverables{padding:80px 20px !important}
+.container{max-width:860px !important;margin:0 auto !important}
+.section-tag{display:inline-block !important;background:#38BDF810 !important;border:1px solid #38BDF830 !important;border-radius:6px !important;padding:5px 12px !important;font-size:11px !important;color:#38BDF8 !important;font-weight:600 !important;letter-spacing:1px !important;text-transform:uppercase !important;margin-bottom:16px !important}
+.section-title{font-size:clamp(24px,3vw,34px) !important;font-weight:800 !important;margin-bottom:40px !important;letter-spacing:-0.5px !important}
+.phase-label{font-size:11px !important;letter-spacing:2px !important;text-transform:uppercase !important;color:#38BDF8 !important;font-weight:600 !important;margin-bottom:16px !important;padding-left:4px !important}
+.accordion{margin-bottom:12px !important}
+.acc-header{background:#111111 !important;border:1px solid #38BDF815 !important;border-radius:16px !important;padding:22px 28px !important;cursor:pointer !important;display:flex !important;justify-content:space-between !important;align-items:center !important;transition:all 0.3s !important;user-select:none !important}
+.acc-header:hover{border-color:#38BDF840 !important;background:#141414 !important}
+.acc-header.open{border-color:#38BDF8 !important;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important;border-bottom:1px solid #38BDF820 !important}
+.acc-title{font-size:16px !important;font-weight:700 !important;display:flex !important;align-items:center !important;gap:12px !important}
+.acc-icon{width:30px !important;height:30px !important;background:#38BDF810 !important;border-radius:8px !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:14px !important;flex-shrink:0 !important}
+.acc-arrow{width:20px !important;height:20px !important;color:#38BDF8 !important;transition:transform 0.3s !important;flex-shrink:0 !important}
+.acc-header.open .acc-arrow{transform:rotate(180deg) !important}
+.acc-body{background:#111111 !important;border:1px solid #38BDF8 !important;border-top:none !important;border-bottom-left-radius:16px !important;border-bottom-right-radius:16px !important;max-height:0 !important;overflow:hidden !important;transition:max-height 0.4s ease !important}
+.acc-inner{padding:28px !important}
+.acc-body.open{max-height:900px !important}
+.acc-text{font-size:15px !important;color:#9CA3AF !important;line-height:1.7 !important;margin-bottom:16px !important}
+.angle-list{list-style:none !important;display:flex !important;flex-direction:column !important;gap:10px !important;margin:16px 0 !important}
+.angle-list li{display:flex !important;align-items:flex-start !important;gap:10px !important;font-size:14px !important;color:#D1D5DB !important}
+.angle-list li::before{content:"" !important;width:6px !important;height:6px !important;background:#38BDF8 !important;border-radius:50% !important;flex-shrink:0 !important;margin-top:8px !important}
+.angle-type{font-size:11px !important;background:#38BDF810 !important;border:1px solid #38BDF830 !important;border-radius:4px !important;padding:2px 7px !important;color:#38BDF8 !important;font-weight:600 !important;margin-left:6px !important}
+.doc-link{display:inline-flex !important;align-items:center !important;gap:6px !important;background:#38BDF810 !important;border:1px solid #38BDF830 !important;border-radius:8px !important;padding:9px 16px !important;font-size:13px !important;color:#38BDF8 !important;font-weight:600 !important;text-decoration:none !important;transition:all 0.2s !important;margin-top:8px !important}
+.doc-link:hover{background:#38BDF820 !important}
+.iframe-wrap{position:relative !important;width:100% !important;height:400px !important;border-radius:12px !important;overflow:hidden !important;border:1px solid #38BDF820 !important;background:#050505 !important;margin-top:16px !important}
+.iframe-wrap iframe{width:200% !important;height:200% !important;transform:scale(0.5) !important;transform-origin:top left !important;border:none !important;pointer-events:none !important}
+.iframe-overlay{position:absolute !important;inset:0 !important;cursor:pointer !important}
+.iframe-label{position:absolute !important;bottom:12px !important;right:12px !important;background:#38BDF810 !important;border:1px solid #38BDF830 !important;border-radius:6px !important;padding:4px 10px !important;font-size:11px !important;color:#38BDF8 !important;font-weight:600 !important}
+.gaps-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:12px !important;margin-top:12px !important}
+@media(max-width:550px){.gaps-grid{grid-template-columns:1fr !important}}
+.gap-item{background:#0a0a0a !important;border-radius:10px !important;padding:14px !important;display:flex !important;gap:10px !important;align-items:flex-start !important}
+.gap-tag{font-size:10px !important;font-weight:700 !important;padding:2px 8px !important;border-radius:4px !important;flex-shrink:0 !important;margin-top:1px !important}
+.gap-tag.risk{background:#ef444420 !important;color:#ef4444 !important}
+.gap-tag.opp{background:#38BDF820 !important;color:#38BDF8 !important}
+.gap-item p{font-size:13px !important;color:#9CA3AF !important;line-height:1.5 !important}
+.case-study{background:#050505 !important;border-top:1px solid #38BDF810 !important;border-bottom:1px solid #38BDF810 !important;padding:80px 20px !important}
+.case-card{background:#111111 !important;border:1px solid #38BDF815 !important;border-radius:24px !important;padding:40px !important;max-width:680px !important;margin:0 auto !important;display:flex !important;gap:28px !important;align-items:flex-start !important}
+@media(max-width:600px){.case-card{flex-direction:column !important}}
+.fr-avatar{width:72px !important;height:72px !important;border-radius:50% !important;background:linear-gradient(135deg,#38BDF8,#22D3EE) !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:22px !important;font-weight:800 !important;color:#000000 !important;flex-shrink:0 !important}
+.case-content h3{font-size:20px !important;font-weight:800 !important;margin-bottom:6px !important}
+.case-handle{font-size:13px !important;color:#38BDF8 !important;font-weight:500 !important;margin-bottom:14px !important}
+.case-content p{font-size:14px !important;color:#9CA3AF !important;line-height:1.7 !important;margin-bottom:18px !important}
+.case-metrics{display:flex !important;gap:16px !important;flex-wrap:wrap !important}
+.metric{background:#0a0a0a !important;border-radius:10px !important;padding:12px 16px !important;text-align:center !important}
+.metric-val{font-size:20px !important;font-weight:800 !important;color:#38BDF8 !important}
+.metric-label{font-size:11px !important;color:#6B7280 !important;margin-top:2px !important}
+.about-section{padding:80px 20px !important}
+.about-card{background:#111111 !important;border:1px solid #38BDF815 !important;border-radius:24px !important;padding:40px !important;max-width:680px !important;margin:0 auto !important;text-align:center !important}
+.about-card h3{font-size:22px !important;font-weight:800 !important;margin-bottom:12px !important}
+.about-card p{font-size:15px !important;color:#9CA3AF !important;line-height:1.7 !important;margin-bottom:10px !important}
+.perf-badge{display:inline-block !important;background:#38BDF810 !important;border:1px solid #38BDF830 !important;border-radius:8px !important;padding:8px 18px !important;font-size:13px !important;color:#38BDF8 !important;font-weight:600 !important;margin-top:8px !important}
+.cta-section{padding:80px 20px !important;text-align:center !important}
+.cta-section h2{font-size:clamp(24px,3.5vw,40px) !important;font-weight:800 !important;letter-spacing:-0.5px !important;margin-bottom:14px !important}
+.cta-section p{color:#6B7280 !important;font-size:16px !important;margin-bottom:32px !important}
+.cta-btn{display:inline-block !important;background:linear-gradient(135deg,#38BDF8,#22D3EE) !important;color:#000000 !important;font-size:16px !important;font-weight:700 !important;padding:16px 40px !important;border-radius:12px !important;text-decoration:none !important;box-shadow:0 0 30px rgba(56,189,248,0.3) !important;transition:all 0.3s !important}
+.cta-btn:hover{box-shadow:0 0 50px rgba(56,189,248,0.5) !important;transform:translateY(-2px) !important}
+footer{background:#050505 !important;border-top:1px solid #38BDF810 !important;padding:24px 20px !important;text-align:center !important;font-size:12px !important;color:#4B5563 !important}
+footer a{color:#38BDF8 !important;text-decoration:none !important}
+.reveal{opacity:0 !important;transform:translateY(20px) !important;transition:opacity 0.6s,transform 0.6s !important}
+.reveal.visible{opacity:1 !important;transform:translateY(0) !important}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow">Built Exclusively For</p>
+  <h1 class="hero-name">Luke Davis</h1>
+  <p class="hero-sub">A Complete Webinar Funnel System for Bull Market Blueprint</p>
+  <p class="hero-intro">I researched your business, your YouTube, your Instagram, your Trustpilot, and your community. Then I built a complete webinar funnel package you can look at right now. Everything here is yours.</p>
+</div>
+
+<div class="stats-bar reveal">
+  <div class="stats-grid">
+    <div><div class="stat-num" data-target="5">0</div><div class="stat-label">Campaign Angles</div></div>
+    <div><div class="stat-num" data-target="3">0</div><div class="stat-label">Ad Script Concepts</div></div>
+    <div><div class="stat-num" data-target="2">0</div><div class="stat-label">Live Pages Built</div></div>
+    <div><div class="stat-num" data-target="1">0</div><div class="stat-label">VSL Outline</div></div>
+  </div>
+</div>
+
+<section class="deliverables">
+  <div class="container">
+    <div class="section-tag">Your Package</div>
+    <h2 class="section-title">Everything Built for Bull Market Blueprint</h2>
+
+    <p class="phase-label">Phase 1 &mdash; Research &amp; Strategy</p>
+
+    <div class="accordion reveal">
+      <div class="acc-header" onclick="toggle(this)">
+        <div class="acc-title"><div class="acc-icon">&#128270;</div> Research Snapshot</div>
+        <svg class="acc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p class="acc-text">A deep research report covering your business model, audience, brand, funnel gaps, and opportunities. Here are the five most important findings:</p>
+          <div class="gaps-grid">
+            <div class="gap-item"><span class="gap-tag risk">Gap</span><p>No evergreen webinar funnel. Content goes straight to a Typeform application with no warming step in between.</p></div>
+            <div class="gap-item"><span class="gap-tag opp">Opportunity</span><p>Gabriel's Goldman Sachs credentials are your strongest trust signal for cold traffic and are not featured prominently enough.</p></div>
+            <div class="gap-item"><span class="gap-tag risk">Gap</span><p>No email nurture sequence. People who register for your workshops but do not convert have no follow-up path.</p></div>
+            <div class="gap-item"><span class="gap-tag risk">Gap</span><p>One-off workshops with no replay system. Each event's conversion potential ends when the session ends.</p></div>
+            <div class="gap-item"><span class="gap-tag opp">Opportunity</span><p>42 Trustpilot reviews at 4.8 stars are not visible in your funnel. This social proof should be front and centre.</p></div>
+          </div>
+          <a href="https://docs.google.com/document/d/12yq0pJQPrruZX55g8RKt5VMRCYYu5emut_sFIszYLfw/edit" target="_blank" class="doc-link">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            View Full Research Report
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion reveal">
+      <div class="acc-header" onclick="toggle(this)">
+        <div class="acc-title"><div class="acc-icon">&#127919;</div> Campaign Angles &amp; Ad Concepts</div>
+        <svg class="acc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p class="acc-text">Five distinct campaign angles for Bull Market Blueprint, each targeting a different awareness level and pain point. Plus three ready-to-film ad script concepts.</p>
+          <ul class="angle-list">
+            <li>Your Financial Advisor Is Costing You a Fortune <span class="angle-type">Contrarian</span></li>
+            <li>The Ex-Goldman Sachs Analyst in Your Corner <span class="angle-type">Authority</span></li>
+            <li>AI With 78.6% Accuracy <span class="angle-type">Mechanism</span></li>
+            <li>5 Figures to 7 Figures <span class="angle-type">Proof-Led</span></li>
+            <li>The Entrepreneur's Investing Blind Spot <span class="angle-type">Pain-First</span></li>
+          </ul>
+          <a href="https://docs.google.com/document/d/1UpMdbExKsGuzgKQOt-7Wo_f9p-2e0bd3DjyQ2JUkZEA/edit" target="_blank" class="doc-link">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            View Full Copy Strategy
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="phase-label" style="margin-top:36px">Phase 2 &mdash; Live Pages</p>
+
+    <div class="accordion reveal">
+      <div class="acc-header" onclick="toggle(this)">
+        <div class="acc-title"><div class="acc-icon">&#128203;</div> Webinar Registration Page</div>
+        <svg class="acc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p class="acc-text">A complete webinar registration page built in Bull Market Blueprint's brand. Dark background, cyan accents, premium fintech aesthetic. Features your dual-host positioning (Luke + Gabriel), Alpha AI credibility, and Trustpilot social proof.</p>
+          <div class="iframe-wrap">
+            <iframe src="https://registration-page-sable.vercel.app" title="Registration Page Preview" scrolling="no"></iframe>
+            <a href="https://registration-page-sable.vercel.app" target="_blank" class="iframe-overlay"></a>
+            <span class="iframe-label">Live Page</span>
+          </div>
+          <a href="https://registration-page-sable.vercel.app" target="_blank" class="doc-link" style="margin-top:12px">Open Full Page</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion reveal">
+      <div class="acc-header" onclick="toggle(this)">
+        <div class="acc-title"><div class="acc-icon">&#9989;</div> Confirmation Page</div>
+        <svg class="acc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p class="acc-text">The post-registration confirmation page. Premium fintech feel with cyan particle animation, next steps, social channel links (YouTube, Instagram, Trustpilot), and a webinar content preview to build anticipation before the event.</p>
+          <div class="iframe-wrap">
+            <iframe src="https://confirmation-page-peach.vercel.app" title="Confirmation Page Preview" scrolling="no"></iframe>
+            <a href="https://confirmation-page-peach.vercel.app" target="_blank" class="iframe-overlay"></a>
+            <span class="iframe-label">Live Page</span>
+          </div>
+          <a href="https://confirmation-page-peach.vercel.app" target="_blank" class="doc-link" style="margin-top:12px">Open Full Page</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="phase-label" style="margin-top:36px">Phase 3 &mdash; Webinar Script</p>
+
+    <div class="accordion reveal">
+      <div class="acc-header" onclick="toggle(this)">
+        <div class="acc-title"><div class="acc-icon">&#127916;</div> VSL Outline</div>
+        <svg class="acc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p class="acc-text">A complete 9-section VSL outline for your webinar presentation. Structured to build trust, demonstrate the system, and convert attendees into applicants.</p>
+          <ul class="angle-list">
+            <li>Section 1: Hook - "What are you doing with the profits from your business?"</li>
+            <li>Section 2: Problem - The entrepreneur's investing blind spot</li>
+            <li>Section 3: Solution - Bull Market Blueprint, Alpha AI, and Gabriel's research</li>
+            <li>Section 4: Credibility - Luke's 5-to-7-figure journey, Gabriel's Goldman credentials</li>
+            <li>Section 5: Benefits - Everything members get access to</li>
+            <li>Section 6: Social Proof - 42 Trustpilot reviews, member results</li>
+            <li>Section 7: Offer - Membership tiers, value stack</li>
+            <li>Section 8: Guarantee - 90-day results commitment</li>
+            <li>Section 9: Close - Two paths and the final application CTA</li>
+          </ul>
+          <a href="https://docs.google.com/document/d/1UpMdbExKsGuzgKQOt-7Wo_f9p-2e0bd3DjyQ2JUkZEA/edit" target="_blank" class="doc-link">View Full VSL Outline</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study">
+  <div class="container" style="text-align:center;margin-bottom:40px">
+    <div class="section-tag">Case Study</div>
+    <h2 class="section-title">What This Looks Like in Practice</h2>
+  </div>
+  <div class="case-card reveal">
+    <div class="fr-avatar">FR</div>
+    <div class="case-content">
+      <h3>Frank Romano</h3>
+      <p class="case-handle"><a href="https://www.instagram.com/frankromano__/" target="_blank" style="color:#38BDF8;text-decoration:none">@frankromano__</a> &bull; Sales Training Education</p>
+      <p>We built a complete webinar funnel for Frank's sales training business. Registration page, confirmation page, email sequences, ad scripts, the full system. Before the funnel, everything was manual outreach and one-off events.</p>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val">£50K</div><div class="metric-label">Month 1 Revenue</div></div>
+        <div class="metric"><div class="metric-val">£100K</div><div class="metric-label">Monthly Target</div></div>
+        <div class="metric"><div class="metric-val">DFY</div><div class="metric-label">Fully Built</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="about-card reveal">
+    <h3>About Bradley Copy Ltd</h3>
+    <p>I am Tom Bradley. I build marketing systems for coaching and education businesses. The deliverables above were created specifically for Bull Market Blueprint based on deep research into your business, your audience, and your funnel gaps.</p>
+    <p>We work on a performance basis. You do not pay large upfront fees. We get paid when you make money.</p>
+    <span class="perf-badge">Performance-Based Pricing</span>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Want to Talk About Implementing This?</h2>
+  <p>15 minutes to walk through the system and what implementation looks like for Bull Market Blueprint.</p>
+  <a href="https://calendar.app.google/bHtRPdE8fkkvgxcD8" target="_blank" class="cta-btn">Book a 15-Minute Call</a>
+</section>
+
+<footer>
+  <a href="https://calendar.app.google/bHtRPdE8fkkvgxcD8">Bradley Copy Ltd</a> &bull; &copy; 2026 &bull; Built with research, strategy, and code.
+</footer>
+
+<script>
+function toggle(header){
+  var body=header.nextElementSibling;
+  var isOpen=header.classList.contains('open');
+  document.querySelectorAll('.acc-header.open').forEach(function(h){h.classList.remove('open');h.nextElementSibling.classList.remove('open');});
+  if(!isOpen){header.classList.add('open');body.classList.add('open');}
+}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var counted=false;
+var statsObs=new IntersectionObserver(function(entries){if(entries[0].isIntersecting&&!counted){counted=true;document.querySelectorAll('.stat-num').forEach(function(el){var target=parseInt(el.getAttribute('data-target'));var start=0;var step=target/30;var interval=setInterval(function(){start+=step;if(start>=target){el.textContent=target;clearInterval(interval);}else{el.textContent=Math.floor(start);}},30);});}},{threshold:0.5});
+var statsBar=document.querySelector('.stats-bar');if(statsBar)statsObs.observe(statsBar);
+</script>
+</body>
+</html>
